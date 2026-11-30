@@ -142,8 +142,8 @@ const headings: MarkdownHeading[] = sections.map((s) => ({
         </h2>
         <ol class="entries">
           {section.entries.map((e) => (
-            <li>
-              <span class="when meta">{e.when}</span>
+            <li class:list={{ undated: !e.when }}>
+              {e.when && <span class="when meta">{e.when}</span>}
               <div class="what">
                 {e.logo && (
                   <img
@@ -208,6 +208,11 @@ const headings: MarkdownHeading[] = sections.map((s) => ({
     gap: 1.25rem;
     padding-block: 0.85rem;
     border-block-start: 1px solid var(--line-soft);
+  }
+
+  /* No date, no date column: the entry spans the full width. */
+  .entries > li.undated {
+    grid-template-columns: 1fr;
   }
 
   .entries > li:first-child {
